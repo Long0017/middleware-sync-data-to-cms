@@ -1,0 +1,35 @@
+=== CMS Middleware UFX Log File [FAILED] ===
+Created: 2025-08-28 15:49:21
+Log Type: FAILED
+Records: 1
+File: cms_log_FAILED_2025-08-28_15-49-21_001.txt
+=====================================
+
+=== Log Entry 1 ===
+Request ID    : 001147247
+Date/Time     : 2025-08-28 15:48:24
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : FAILED
+Code          : 500
+Message       : failed to send file
+Description   : send ufx file to way4 not successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="E" resp_code="2016" resp_text="Appl #REGNUM_1756370904553-4_01: Client of 001-P-00449032: Duplicate client registration number">
+      <MsgId>JDB_MSGID_1756370904553-4</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>REGNUM_1756370904553-4_01</RegNumber><ObjectType>Client</ObjectType><ActionType>Add</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><Status><RespClass>Error</RespClass><RespCode>2016</RespCode><RespText>Appl #REGNUM_1756370904553-4_01: Client of 001-P-00449032: Duplicate client registration number</RespText><PostingStatus>Declined</PostingStatus></Status></Application>
+            </MsgData>
+          </UFXMsg>
+
+=== End of File [FAILED] ===
+Successfully written: 1/1 records
+Completed: 2025-08-28 15:49:21

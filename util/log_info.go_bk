@@ -1,0 +1,404 @@
+package util
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	model_log "jdbbank/cms_middleware_generate_ufx/model/log"
+	"log"
+	"net/http"
+	"os"
+	"sync"
+	"sync/atomic"
+	"time"
+)
+
+// HTTP Client แยกสำหรับ log - ปรับให้รองรับ workers มากขึ้น
+var logHttpClient = &http.Client{
+	Transport: &http.Transport{
+		MaxIdleConns:        100,              // เพิ่มจาก 10 เป็น 100
+		MaxIdleConnsPerHost: 25,               // เพิ่มจาก 3 เป็น 25
+		IdleConnTimeout:     60 * time.Second, // เพิ่มขึ้น
+		DisableKeepAlives:   false,
+		MaxConnsPerHost:     50, // เพิ่มจาก 5 เป็น 50
+		// เพิ่ม timeouts สำหรับ performance
+		TLSHandshakeTimeout:   10 * time.Second,
+		ResponseHeaderTimeout: 30 * time.Second,
+		ExpectContinueTimeout: 1 * time.Second,
+	},
+	Timeout: 45 * time.Second,
+}
+
+// Channel สำหรับ queue log requests - เพิ่ม buffer
+var logQueue = make(chan *model_log.LogInfo, 8000) // เพิ่มจาก 1000 เป็น 8000
+var logWorkerOnce sync.Once
+var logWorkerCount = 75 // เพิ่มจาก 5 เป็น 75
+
+// เพิ่มตัวนับสำหรับควบคุม goroutines - ปรับค่า
+var (
+	activeDirectGoroutines int64
+	maxDirectGoroutines    int64 = 75 // เพิ่มจาก 50 เป็น 75
+	droppedLogCount        int64
+	// เพิ่มตัวแปรสำหรับ monitoring
+	processedLogCount int64
+	failedLogCount    int64
+	avgResponseTime   int64 // milliseconds
+)
+
+// เพิ่ม Buffer Pool สำหรับ memory efficiency
+var bufferPool = sync.Pool{
+	New: func() interface{} {
+		return new(bytes.Buffer)
+	},
+}
+
+func init() {
+	// เริ่ม log workers เมื่อ package ถูก import
+	startLogWorkers()
+}
+
+func startLogWorkers() {
+	logWorkerOnce.Do(func() {
+		// เริ่ม multiple worker goroutines สำหรับประมวลผล log
+		for i := 0; i < logWorkerCount; i++ {
+			go logWorker(i)
+		}
+		log.Printf("Started %d log workers", logWorkerCount)
+	})
+}
+
+func logWorker(workerID int) {
+	log.Printf("Log worker %d started", workerID)
+	defer log.Printf("Log worker %d stopped", workerID)
+
+	for logInfo := range logQueue {
+		// รอ rate limit token
+		<-logRateLimit
+
+		// ประมวลผล log แบบ async ใน worker
+		sendLogAsync(logInfo, workerID)
+	}
+}
+
+// SetLogInfo ส่ง log แบบ pure async - เพิ่ม resource control
+func SetLogInfo(logInfo *model_log.LogInfo) error {
+	if logInfo == nil {
+		return fmt.Errorf("log info cannot be nil")
+	}
+
+	// ส่ง log ไปยัง queue แบบ non-blocking
+	select {
+	case logQueue <- logInfo:
+		// ส่งสำเร็จไปยัง queue
+		return nil
+	default:
+		// queue เต็ม - ตรวจสอบว่าสามารถสร้าง direct goroutine ได้หรือไม่
+		currentGoroutines := atomic.LoadInt64(&activeDirectGoroutines)
+		if currentGoroutines < maxDirectGoroutines {
+			// สร้าง direct goroutine ใหม่
+			atomic.AddInt64(&activeDirectGoroutines, 1)
+			go func(info *model_log.LogInfo) {
+				defer atomic.AddInt64(&activeDirectGoroutines, -1)
+				sendLogDirectAsync(info)
+			}(logInfo)
+			log.Printf("Log queue is full, sending log via direct goroutine (%d/%d active)",
+				currentGoroutines+1, maxDirectGoroutines)
+			return nil
+		} else {
+			// Drop log เมื่อ goroutines เกินขีดจำกัด
+			dropped := atomic.AddInt64(&droppedLogCount, 1)
+			if dropped%100 == 1 { // Log ทุก 100 ครั้งแรก
+				log.Printf("Dropping log entry due to resource limits (total dropped: %d)", dropped)
+			}
+			return fmt.Errorf("log system overloaded, log entry dropped")
+		}
+	}
+}
+
+// ส่ง log แบบ asynchronous (สำหรับ worker) - ไม่มี timeout
+func sendLogAsync(logInfo *model_log.LogInfo, workerID int) {
+	maxRetries := 2
+
+	// ใช้ buffer pool เพื่อประหยัด memory
+	buf := bufferPool.Get().(*bytes.Buffer)
+	defer func() {
+		buf.Reset()
+		bufferPool.Put(buf)
+	}()
+
+	// Marshal once and reuse
+	if err := json.NewEncoder(buf).Encode(logInfo); err != nil {
+		log.Printf("Worker %d: Failed to marshal log info: %v", workerID, err)
+		atomic.AddInt64(&failedLogCount, 1)
+		return
+	}
+	jsonData := buf.Bytes()
+
+	for i := 0; i < maxRetries; i++ {
+		logUri := os.Getenv("LOG_URL")
+		if logUri == "" {
+			log.Printf("Worker %d: LOG_URL environment variable is not set", workerID)
+			atomic.AddInt64(&failedLogCount, 1)
+			return
+		}
+
+		// สร้าง context พร้อม timeout
+		ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
+		defer cancel()
+
+		req, err := http.NewRequestWithContext(ctx, "POST", logUri, bytes.NewReader(jsonData))
+		if err != nil {
+			log.Printf("Worker %d: Failed to create log request (attempt %d): %v", workerID, i+1, err)
+			continue
+		}
+
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("User-Agent", "CMS-Middleware-UFX")
+		req.Header.Set("X-Worker-ID", fmt.Sprintf("%d", workerID))
+
+		startTime := time.Now()
+		resp, err := logHttpClient.Do(req)
+		duration := time.Since(startTime)
+
+		if err != nil {
+			if ctx.Err() == context.DeadlineExceeded {
+				log.Printf("Worker %d: Request timeout (attempt %d, took %v)", workerID, i+1, duration)
+			} else {
+				log.Printf("Worker %d: Failed to send log info (attempt %d, took %v): %v", workerID, i+1, duration, err)
+			}
+
+			atomic.AddInt64(&failedLogCount, 1)
+			if i < maxRetries-1 {
+				backoffDelay := time.Duration(i+1) * 2 * time.Second
+				time.Sleep(backoffDelay)
+			}
+			continue
+		}
+
+		if resp.StatusCode == http.StatusOK || resp.StatusCode == http.StatusCreated {
+			resp.Body.Close()
+			atomic.AddInt64(&processedLogCount, 1)
+			updateAvgResponseTime(duration)
+
+			// Log เฉพาะเมื่อช้าเกินไป
+			if duration > 10*time.Second {
+				log.Printf("Worker %d: SLOW - Log sent (attempt %d, took %v)", workerID, i+1, duration)
+			}
+			return
+		}
+
+		resp.Body.Close()
+		log.Printf("Worker %d: Received non-OK response (attempt %d, took %v): %s", workerID, i+1, duration, resp.Status)
+		atomic.AddInt64(&failedLogCount, 1)
+
+		if i < maxRetries-1 {
+			time.Sleep(time.Duration(i+1) * 2 * time.Second)
+		}
+	}
+
+	log.Printf("Worker %d: Failed to send log after %d attempts", workerID, maxRetries)
+}
+
+// ปรับปรุง sendLogDirectAsync ให้ใช้ buffer pool
+func sendLogDirectAsync(logInfo *model_log.LogInfo) {
+	buf := bufferPool.Get().(*bytes.Buffer)
+	defer func() {
+		buf.Reset()
+		bufferPool.Put(buf)
+	}()
+
+	if err := json.NewEncoder(buf).Encode(logInfo); err != nil {
+		log.Printf("Direct async: Failed to marshal log info: %v", err)
+		atomic.AddInt64(&failedLogCount, 1)
+		return
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	logUri := os.Getenv("LOG_URL")
+	if logUri == "" {
+		log.Printf("Direct async: LOG_URL environment variable is not set")
+		atomic.AddInt64(&failedLogCount, 1)
+		return
+	}
+
+	req, err := http.NewRequestWithContext(ctx, "POST", logUri, buf)
+	if err != nil {
+		log.Printf("Direct async: Failed to create log request: %v", err)
+		atomic.AddInt64(&failedLogCount, 1)
+		return
+	}
+
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("User-Agent", "CMS-Middleware-UFX-Direct")
+
+	startTime := time.Now()
+	resp, err := logHttpClient.Do(req)
+	duration := time.Since(startTime)
+
+	if err != nil {
+		atomic.AddInt64(&failedLogCount, 1)
+		if ctx.Err() == context.DeadlineExceeded {
+			log.Printf("Direct async: Request timeout (took %v)", duration)
+		} else {
+			log.Printf("Direct async: Failed to send log info (took %v): %v", duration, err)
+		}
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode == http.StatusOK || resp.StatusCode == http.StatusCreated {
+		atomic.AddInt64(&processedLogCount, 1)
+		updateAvgResponseTime(duration)
+	} else {
+		atomic.AddInt64(&failedLogCount, 1)
+		log.Printf("Direct async: Received non-OK response (took %v): %s", duration, resp.Status)
+	}
+}
+
+// เพิ่มฟังก์ชันสำหรับ update average response time
+func updateAvgResponseTime(duration time.Duration) {
+	ms := duration.Milliseconds()
+	for {
+		currentAvg := atomic.LoadInt64(&avgResponseTime)
+		newAvg := (currentAvg + ms) / 2
+		if atomic.CompareAndSwapInt64(&avgResponseTime, currentAvg, newAvg) {
+			break
+		}
+	}
+}
+
+// เพิ่ม rate limiting สำหรับ log workers
+var (
+	logRateLimit = make(chan struct{}, 200) // จำกัด 200 concurrent requests
+)
+
+func init() {
+	// เริ่ม log workers เมื่อ package ถูก import
+	startLogWorkers()
+
+	// เติม rate limit tokens
+	for i := 0; i < 100; i++ {
+		logRateLimit <- struct{}{}
+	}
+
+	// เริ่ม token refiller
+	go tokenRefiller()
+}
+
+func tokenRefiller() {
+	ticker := time.NewTicker(10 * time.Millisecond) // เติม token ทุก 10ms
+	defer ticker.Stop()
+
+	for range ticker.C {
+		select {
+		case logRateLimit <- struct{}{}:
+			// เติม token สำเร็จ
+		default:
+			// channel เต็ม - skip
+		}
+	}
+}
+
+// ปรับปรุง GetLogQueueStats เพื่อแสดงข้อมูลเพิ่มเติม
+func GetLogQueueStats() map[string]interface{} {
+	return map[string]interface{}{
+		"queue_length":             len(logQueue),
+		"queue_cap":                cap(logQueue),
+		"worker_count":             logWorkerCount,
+		"queue_usage_%":            float64(len(logQueue)) / float64(cap(logQueue)) * 100,
+		"active_direct_goroutines": atomic.LoadInt64(&activeDirectGoroutines),
+		"max_direct_goroutines":    maxDirectGoroutines,
+		"total_dropped_logs":       atomic.LoadInt64(&droppedLogCount),
+		"processed_logs":           atomic.LoadInt64(&processedLogCount),
+		"failed_logs":              atomic.LoadInt64(&failedLogCount),
+		"avg_response_time_ms":     atomic.LoadInt64(&avgResponseTime),
+		"rate_limit_tokens":        len(logRateLimit),
+		"success_rate_%":           calculateSuccessRate(),
+	}
+}
+
+func calculateSuccessRate() float64 {
+	processed := atomic.LoadInt64(&processedLogCount)
+	failed := atomic.LoadInt64(&failedLogCount)
+	total := processed + failed
+
+	if total == 0 {
+		return 100.0
+	}
+
+	return float64(processed) / float64(total) * 100
+}
+
+// เพิ่ม graceful shutdown ที่ดีกว่า
+func ShutdownLogService() {
+	log.Println("Shutting down log service...")
+
+	// ปิด queue
+	close(logQueue)
+
+	// รอให้ log workers ประมวลผล log ที่เหลือ พร้อม timeout
+	timeout := time.After(15 * time.Second) // เพิ่ม timeout สำหรับ 50 workers
+	ticker := time.NewTicker(1 * time.Second)
+	defer ticker.Stop()
+
+	for {
+		select {
+		case <-timeout:
+			log.Println("Log service shutdown timeout reached")
+			return
+		case <-ticker.C:
+			activeGoroutines := atomic.LoadInt64(&activeDirectGoroutines)
+			queueLength := len(logQueue)
+
+			if activeGoroutines == 0 && queueLength == 0 {
+				log.Println("Log service shutdown completed")
+				return
+			}
+
+			log.Printf("Waiting for shutdown: %d active goroutines, %d queued logs",
+				activeGoroutines, queueLength)
+		}
+	}
+}
+
+// เพิ่มฟังก์ชันสำหรับ monitor performance
+func LogPerformanceReport() {
+	stats := GetLogQueueStats()
+	log.Printf("=== Log Performance Report ===")
+	log.Printf("Workers: %d, Queue: %d/%d (%.1f%%)",
+		stats["worker_count"],
+		stats["queue_length"],
+		stats["queue_cap"],
+		stats["queue_usage_%"])
+	log.Printf("Processed: %d, Failed: %d, Success Rate: %.1f%%",
+		stats["processed_logs"],
+		stats["failed_logs"],
+		stats["success_rate_%"])
+	log.Printf("Avg Response Time: %dms, Rate Limit Tokens: %d",
+		stats["avg_response_time_ms"],
+		stats["rate_limit_tokens"])
+}
+
+// เพิ่มฟังก์ชันสำหรับ bulk log (หากต้องการ)
+func SetLogInfoBulk(logInfos []*model_log.LogInfo) error {
+	if len(logInfos) == 0 {
+		return fmt.Errorf("log info array cannot be empty")
+	}
+
+	successCount := 0
+	for _, logInfo := range logInfos {
+		if err := SetLogInfo(logInfo); err == nil {
+			successCount++
+		}
+	}
+
+	if successCount == 0 {
+		return fmt.Errorf("failed to queue any log entries")
+	}
+
+	log.Printf("Successfully queued %d/%d log entries", successCount, len(logInfos))
+	return nil
+}

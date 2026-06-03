@@ -1,0 +1,90 @@
+=== CMS Middleware UFX Log File [SUCCESS] ===
+Created: 2025-08-15 15:58:39
+Log Type: SUCCESS
+Records: 4
+File: cms_log_SUCCESS_2025-08-15_15-58-39_001.txt
+=====================================
+
+=== Log Entry 1 ===
+Request ID    : 001000532
+Date/Time     : 2025-08-15 15:57:41
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x14000226120 0x140000e69a0}
+
+=== Log Entry 2 ===
+Request ID    : 001000532
+Date/Time     : 2025-08-15 15:57:41
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1755248259960-1</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>REGNUM_1755248259960-1_01</RegNumber><ObjectType>Client</ObjectType><ActionType>Add</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><DataRs><ClientRs><Client><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ClientInfo><ClientNumber>001000532</ClientNumber><RegNumberType>RP</RegNumberType><RegNumber>001000532-01-0011380</RegNumber><ShortName>01000532</ShortName><FirstName>VONE</FirstName><LastName>.</LastName><BirthDate>1978-12-12</BirthDate></ClientInfo><DateOpen>2025-08-15</DateOpen><BaseAddress><AddressLine1>HONGKHA VILLAGE</AddressLine1><AddressLine2>VIENTIANE CAPITAL</AddressLine2><AddressLine3>CHANTHABURI DISTRICT</AddressLine3></BaseAddress></Client><Info/></ClientRs></DataRs><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status><SubApplList>
+              <Application><RegNumber>REGNUM_1755248259960-1_02</RegNumber><ObjectType>Contract</ObjectType><ActionType>Add</ActionType><DataRs><ContractRs><Contract><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ContractIDT><ContractNumber>001-P-00000001</ContractNumber><CBSNumber>00120010003734062</CBSNumber><CBSCode>JDB</CBSCode></ContractIDT><Currency>LAK</Currency><ContractName>VONE .</ContractName><Product><AddInfo><Parm><ParmCode>ContractCategory</ParmCode><Value>Account</Value></Parm></AddInfo></Product><DateOpen>2025-03-07</DateOpen></Contract><Info/></ContractRs></DataRs></Application>
+            </SubApplList></Application>
+          </MsgData>
+        </UFXMsg>
+
+=== Log Entry 3 ===
+Request ID    : 001000625
+Date/Time     : 2025-08-15 15:57:42
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x14000226120 0x140002147b0}
+
+=== Log Entry 4 ===
+Request ID    : 001000625
+Date/Time     : 2025-08-15 15:57:42
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1755248261906-2</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>REGNUM_1755248261906-2_01</RegNumber><ObjectType>Client</ObjectType><ActionType>Add</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><DataRs><ClientRs><Client><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ClientInfo><ClientNumber>001000625</ClientNumber><RegNumberType>RP</RegNumberType><RegNumber>001000625-01-0091612</RegNumber><ShortName>001000625</ShortName><FirstName>SAYLAMPHAN</FirstName><LastName>YOTHCHOUMPHANH</LastName><BirthDate>1979-07-07</BirthDate></ClientInfo><DateOpen>2025-08-15</DateOpen><BaseAddress><AddressLine1>DONNOKKHOUM</AddressLine1><AddressLine2>NKL</AddressLine2><AddressLine3>SISATTANAK</AddressLine3></BaseAddress></Client><Info/></ClientRs></DataRs><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status><SubApplList>
+              <Application><RegNumber>REGNUM_1755248261906-2_02</RegNumber><ObjectType>Contract</ObjectType><ActionType>Add</ActionType><DataRs><ContractRs><Contract><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ContractIDT><ContractNumber>001-P-00000002</ContractNumber><CBSNumber>00120010000347081</CBSNumber><CBSCode>JDB</CBSCode></ContractIDT><Currency>LAK</Currency><ContractName>SAYLAMPHAN YOTHCHOUMPHANH</ContractName><Product><AddInfo><Parm><ParmCode>ContractCategory</ParmCode><Value>Account</Value></Parm></AddInfo></Product><DateOpen>2025-03-07</DateOpen></Contract><Info/></ContractRs></DataRs></Application>
+            </SubApplList></Application>
+          </MsgData>
+        </UFXMsg>
+
+=== End of File [SUCCESS] ===
+Successfully written: 4/4 records
+Completed: 2025-08-15 15:58:39

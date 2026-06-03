@@ -1,0 +1,252 @@
+=== CMS Middleware UFX Log File [SUCCESS] ===
+Created: 2025-08-28 15:49:21
+Log Type: SUCCESS
+Records: 13
+File: cms_log_SUCCESS_2025-08-28_15-49-21_001.txt
+=====================================
+
+=== Log Entry 1 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:23
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x1400009e3f0 0x140000af500}
+
+=== Log Entry 2 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:23
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1756370901470-1</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>REGNUM_1756370901470-1_01</RegNumber><ObjectType>Client</ObjectType><ActionType>Add</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><DataRs><ClientRs><Client><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ClientInfo><ClientNumber>001147248</ClientNumber><RegNumberType>RP</RegNumberType><RegNumber>01-160172060</RegNumber><ShortName>BBTEST00003</ShortName><FirstName>BOBBY</FirstName><LastName>TEST0003</LastName><BirthDate>1990-05-15</BirthDate></ClientInfo><DateOpen>2025-08-28</DateOpen><BaseAddress><AddressLine1>SENGSAVANG</AddressLine1><AddressLine2>NKL</AddressLine2><AddressLine3>XAYSETHA</AddressLine3></BaseAddress></Client><Info/></ClientRs></DataRs><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status><SubApplList>
+              <Application><RegNumber>REGNUM_1756370901470-1_02</RegNumber><ObjectType>Contract</ObjectType><ActionType>Add</ActionType><DataRs><ContractRs><Contract><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ContractIDT><ContractNumber>001-P-00449029</ContractNumber><CBSNumber>00120040000059737</CBSNumber><CBSCode>JDB</CBSCode></ContractIDT><Currency>LAK</Currency><ContractName>BOBBY TEST0003</ContractName><Product><AddInfo><Parm><ParmCode>ContractCategory</ParmCode><Value>Account</Value></Parm></AddInfo></Product><DateOpen>2025-03-07</DateOpen></Contract><Info/></ContractRs></DataRs></Application>
+            </SubApplList></Application>
+          </MsgData>
+        </UFXMsg>
+
+=== Log Entry 3 ===
+Request ID    : 001147252
+Date/Time     : 2025-08-28 15:48:24
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x1400009e3f0 0x140000afc80}
+
+=== Log Entry 4 ===
+Request ID    : 001147252
+Date/Time     : 2025-08-28 15:48:24
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1756370903752-2</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>REGNUM_1756370903752-2_01</RegNumber><ObjectType>Client</ObjectType><ActionType>Add</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><DataRs><ClientRs><Client><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ClientInfo><ClientNumber>001147252</ClientNumber><RegNumberType>RP</RegNumberType><RegNumber>01-0111116</RegNumber><ShortName>40050189047333697620</ShortName><FirstName>Ming</FirstName><LastName>KPV</LastName><BirthDate>1995-11-24</BirthDate></ClientInfo><DateOpen>2025-08-28</DateOpen><BaseAddress><AddressLine1>NONGPING</AddressLine1><AddressLine2>VIENTIANE CAPITAL</AddressLine2><AddressLine3>CHANTHABULY</AddressLine3></BaseAddress></Client><Info/></ClientRs></DataRs><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status><SubApplList>
+              <Application><RegNumber>REGNUM_1756370903752-2_02</RegNumber><ObjectType>Contract</ObjectType><ActionType>Add</ActionType><DataRs><ContractRs><Contract><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ContractIDT><ContractNumber>001-P-00449030</ContractNumber><CBSNumber>00120010010091454</CBSNumber><CBSCode>JDB</CBSCode></ContractIDT><Currency>LAK</Currency><ContractName>Ming KPV</ContractName><Product><AddInfo><Parm><ParmCode>ContractCategory</ParmCode><Value>Account</Value></Parm></AddInfo></Product><DateOpen>2025-03-07</DateOpen></Contract><Info/></ContractRs></DataRs></Application>
+            </SubApplList></Application>
+          </MsgData>
+        </UFXMsg>
+
+=== Log Entry 5 ===
+Request ID    : 001147253
+Date/Time     : 2025-08-28 15:48:24
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x1400009e3f0 0x140001200b0}
+
+=== Log Entry 6 ===
+Request ID    : 001147253
+Date/Time     : 2025-08-28 15:48:24
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1756370904136-3</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>REGNUM_1756370904136-3_01</RegNumber><ObjectType>Client</ObjectType><ActionType>Add</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><DataRs><ClientRs><Client><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ClientInfo><ClientNumber>001147253</ClientNumber><RegNumberType>RP</RegNumberType><RegNumber>May304984</RegNumber><ShortName>03988247325338441305</ShortName><FirstName>MAYLI</FirstName><LastName>SICHANTHONGTHIP</LastName><BirthDate>1999-12-12</BirthDate></ClientInfo><DateOpen>2025-08-28</DateOpen><BaseAddress><AddressLine1>PHIANGDI</AddressLine1><AddressLine2>BORIKHAMXAY</AddressLine2><AddressLine3>BOLIKHANH</AddressLine3></BaseAddress></Client><Info/></ClientRs></DataRs><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status><SubApplList>
+              <Application><RegNumber>REGNUM_1756370904136-3_02</RegNumber><ObjectType>Contract</ObjectType><ActionType>Add</ActionType><DataRs><ContractRs><Contract><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ContractIDT><ContractNumber>001-P-00449031</ContractNumber><CBSNumber>00120010010091465</CBSNumber><CBSCode>JDB</CBSCode></ContractIDT><Currency>USD</Currency><ContractName>MAYLI SICHANTHONGTHIP</ContractName><Product><AddInfo><Parm><ParmCode>ContractCategory</ParmCode><Value>Account</Value></Parm></AddInfo></Product><DateOpen>2025-03-07</DateOpen></Contract><Info/></ContractRs></DataRs></Application>
+            </SubApplList></Application>
+          </MsgData>
+        </UFXMsg>
+
+=== Log Entry 7 ===
+Request ID    : 001147247
+Date/Time     : 2025-08-28 15:48:24
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update new add account to client status when generate file failed
+Data          :
+  {0x1400009e3f0 0x140001929d0}
+
+=== Log Entry 8 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:25
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_ACCOUNT_TO_CLIENT
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x1400009e3f0 0x14000192ec0}
+
+=== Log Entry 9 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:25
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_ACCOUNT_TO_CLIENT
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1756370904901-5</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>JDB_REGNUM_1756370904901-5</RegNumber><ObjectType>Contract</ObjectType><ActionType>Add</ActionType><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status></Application>
+        </MsgData>
+      </UFXMsg>
+
+=== Log Entry 10 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:25
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_CIF_CLIENT
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x1400009e3f0 0x140000afd90}
+
+=== Log Entry 11 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:25
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_CIF_CLIENT
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1756370905159-6</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>JDB_REGNUM_1756370905159-6</RegNumber><ObjectType>Client</ObjectType><ActionType>AddOrUpdate</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><DataRs><ClientRs><Client><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ClientInfo><ClientNumber>001147248</ClientNumber><RegNumberType>RP</RegNumberType><RegNumber>01-160172060</RegNumber><ShortName>BBTEST00003</ShortName><FirstName>BOBBY</FirstName><LastName>TEST0003 UPDATE</LastName><BirthDate>1990-05-15</BirthDate></ClientInfo><PhoneList><Phone><PhoneType>Mobile</PhoneType><PhoneNumber>8562022234343</PhoneNumber></Phone></PhoneList><DateOpen>2025-08-28</DateOpen><BaseAddress><AddressLine1>SENGSAVANG</AddressLine1><AddressLine2>NKL</AddressLine2><AddressLine3>XAYSETHA</AddressLine3></BaseAddress></Client><Info/></ClientRs></DataRs><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status></Application>
+            </MsgData>
+          </UFXMsg>
+
+=== Log Entry 12 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:25
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_CIF_CLIENT
+Title         : UPDATE_STATUS
+Status        : SUCCESS
+Code          : 200
+Message       : updated successful
+Description   : update status when generate file successed
+Data          :
+  {0x1400009e3f0 0x140009823a0}
+
+=== Log Entry 13 ===
+Request ID    : 001147248
+Date/Time     : 2025-08-28 15:48:25
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_CIF_CLIENT
+Title         : SEND_FILE
+Status        : SUCCESS
+Code          : 200
+Message       : successful
+Description   : send ufx file to way4 successed
+Data          :
+  <?xml version="1.0" encoding="UTF-8"?>
+    <UFXMsg direction="Rs" msg_type="Application" version="2.0" resp_class="I" resp_code="0" resp_text="Successfully processed">
+      <MsgId>JDB_MSGID_1756370905381-7</MsgId>
+        <Source app="Web01"/>
+        <MsgData>
+          <Application><RegNumber>JDB_REGNUM_1756370905381-7</RegNumber><ObjectType>Client</ObjectType><ActionType>AddOrUpdate</ActionType><ResultDtls>
+            <Parm>
+              <ParmCode>Response</ParmCode>
+                <Value>Y</Value>
+                </Parm>
+              </ResultDtls><DataRs><ClientRs><Client><OrderDprt>001</OrderDprt><ClientType>PR</ClientType><ClientInfo><ClientNumber>001147248</ClientNumber><RegNumberType>RP</RegNumberType><RegNumber>01-160172060</RegNumber><ShortName>BBTEST00003</ShortName><FirstName>BOBBY</FirstName><LastName>TEST0003 UPDATE V1</LastName><BirthDate>1990-05-15</BirthDate></ClientInfo><PhoneList><Phone><PhoneType>Mobile</PhoneType><PhoneNumber>8562022234343</PhoneNumber></Phone></PhoneList><DateOpen>2025-08-28</DateOpen><BaseAddress><AddressLine1>SENGSAVANG</AddressLine1><AddressLine2>NKL</AddressLine2><AddressLine3>XAYSETHA</AddressLine3></BaseAddress></Client><Info/></ClientRs></DataRs><Status><RespClass>Information</RespClass><RespCode>0</RespCode><RespText>Successfully processed</RespText><PostingStatus>Posted</PostingStatus></Status></Application>
+            </MsgData>
+          </UFXMsg>
+
+=== End of File [SUCCESS] ===
+Successfully written: 13/13 records
+Completed: 2025-08-28 15:49:21

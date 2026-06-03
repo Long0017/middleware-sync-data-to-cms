@@ -1,0 +1,148 @@
+=== CMS Middleware UFX Log File [INFO] ===
+Created: 2025-08-15 15:58:39
+Log Type: INFO
+Records: 2
+File: cms_log_INFO_2025-08-15_15-58-39_001.txt
+=====================================
+
+=== Log Entry 1 ===
+Request ID    : 001000532
+Date/Time     : 2025-08-15 15:57:39
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : INFO
+Code          : 200
+Message       : information
+Description   : xml file before send to way4
+Data          :
+  <UFXMsg direction="Rq" msg_type="Application" version="2.0">
+    <MsgId>JDB_MSGID_1755248259960-1</MsgId>
+      <Source app="Web01"></Source>
+      <MsgData>
+        <Application>
+          <RegNumber>REGNUM_1755248259960-1_01</RegNumber>
+            <Institution>0001</Institution>
+              <OrderDprt>001</OrderDprt>
+                <ObjectType>Client</ObjectType>
+                  <ActionType>Add</ActionType>
+                    <ResultDtls>
+                      <Parm>
+                        <ParmCode>Response</ParmCode>
+                          <Value>Y</Value>
+                          </Parm>
+                        </ResultDtls>
+                        <Data>
+                          <Client>
+                            <ClientType>PR</ClientType>
+                              <ClientInfo>
+                                <ClientNumber>001000532</ClientNumber>
+                                  <RegNumberType>RP</RegNumberType>
+                                    <RegNumber>001000532-01-0011380</RegNumber>
+                                      <ShortName>01000532</ShortName>
+                                        <FirstName>VONE</FirstName>
+                                          <LastName>.</LastName>
+                                            <BirthDate>1978-12-12</BirthDate>
+                                            </ClientInfo>
+                                            <BaseAddress>
+                                              <AddressLine1>HONGKHA VILLAGE</AddressLine1>
+                                                <AddressLine2>VIENTIANE CAPITAL</AddressLine2>
+                                                  <AddressLine3>CHANTHABURI DISTRICT</AddressLine3>
+                                                  </BaseAddress>
+                                                </Client>
+                                              </Data>
+                                              <SubApplList>
+                                                <Application>
+                                                  <RegNumber>REGNUM_1755248259960-1_02</RegNumber>
+                                                    <ObjectType>Contract</ObjectType>
+                                                      <ActionType>Add</ActionType>
+                                                        <Data>
+                                                          <Contract>
+                                                            <ContractIDT>
+                                                              <CBSNumber>00120010003734062</CBSNumber>
+                                                                <CBSCode>JDB</CBSCode>
+                                                                </ContractIDT>
+                                                                <ContractName>VONE .</ContractName>
+                                                                  <Product>
+                                                                    <ProductCode1>001-JDB_DUMMY_ACC_LAK</ProductCode1>
+                                                                    </Product>
+                                                                  </Contract>
+                                                                </Data>
+                                                              </Application>
+                                                            </SubApplList>
+                                                          </Application>
+                                                        </MsgData>
+                                                      </UFXMsg>
+
+=== Log Entry 2 ===
+Request ID    : 001000625
+Date/Time     : 2025-08-15 15:57:41
+Service       : MIDDLEWARE_CMS_GENERATE_UFX_FILE
+Function      : ADD_VISA_CARD_FULL
+Title         : SEND_FILE
+Status        : INFO
+Code          : 200
+Message       : information
+Description   : xml file before send to way4
+Data          :
+  <UFXMsg direction="Rq" msg_type="Application" version="2.0">
+    <MsgId>JDB_MSGID_1755248261906-2</MsgId>
+      <Source app="Web01"></Source>
+      <MsgData>
+        <Application>
+          <RegNumber>REGNUM_1755248261906-2_01</RegNumber>
+            <Institution>0001</Institution>
+              <OrderDprt>001</OrderDprt>
+                <ObjectType>Client</ObjectType>
+                  <ActionType>Add</ActionType>
+                    <ResultDtls>
+                      <Parm>
+                        <ParmCode>Response</ParmCode>
+                          <Value>Y</Value>
+                          </Parm>
+                        </ResultDtls>
+                        <Data>
+                          <Client>
+                            <ClientType>PR</ClientType>
+                              <ClientInfo>
+                                <ClientNumber>001000625</ClientNumber>
+                                  <RegNumberType>RP</RegNumberType>
+                                    <RegNumber>001000625-01-0091612</RegNumber>
+                                      <ShortName>001000625</ShortName>
+                                        <FirstName>SAYLAMPHAN</FirstName>
+                                          <LastName>YOTHCHOUMPHANH</LastName>
+                                            <BirthDate>1979-07-07</BirthDate>
+                                            </ClientInfo>
+                                            <BaseAddress>
+                                              <AddressLine1>DONNOKKHOUM</AddressLine1>
+                                                <AddressLine2>NKL</AddressLine2>
+                                                  <AddressLine3>SISATTANAK</AddressLine3>
+                                                  </BaseAddress>
+                                                </Client>
+                                              </Data>
+                                              <SubApplList>
+                                                <Application>
+                                                  <RegNumber>REGNUM_1755248261906-2_02</RegNumber>
+                                                    <ObjectType>Contract</ObjectType>
+                                                      <ActionType>Add</ActionType>
+                                                        <Data>
+                                                          <Contract>
+                                                            <ContractIDT>
+                                                              <CBSNumber>00120010000347081</CBSNumber>
+                                                                <CBSCode>JDB</CBSCode>
+                                                                </ContractIDT>
+                                                                <ContractName>SAYLAMPHAN YOTHCHOUMPHANH</ContractName>
+                                                                  <Product>
+                                                                    <ProductCode1>001-JDB_DUMMY_ACC_LAK</ProductCode1>
+                                                                    </Product>
+                                                                  </Contract>
+                                                                </Data>
+                                                              </Application>
+                                                            </SubApplList>
+                                                          </Application>
+                                                        </MsgData>
+                                                      </UFXMsg>
+
+=== End of File [INFO] ===
+Successfully written: 2/2 records
+Completed: 2025-08-15 15:58:39
